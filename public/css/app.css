@@ -1,0 +1,319 @@
+/* Safe Cart — simple fintech theme: deep navy, soft blue, white, light gray */
+:root {
+    --sc-navy: #0f2a44;
+    --sc-blue: #2563eb;
+    --sc-blue-soft: #dbeafe;
+    --sc-bg: #f3f5f8;
+    --sc-header-height: 64px;
+}
+
+body {
+    background-color: var(--sc-bg);
+    color: #1f2937;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.65;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main.container {
+    flex: 1;
+}
+
+/* Top header with centered brand */
+.sc-header {
+    background-color: var(--sc-navy);
+    height: var(--sc-header-height);
+}
+
+.sc-header-inner {
+    height: var(--sc-header-height);
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+}
+
+.sc-brand {
+    grid-column: 2;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    color: #fff;
+    font-size: 1.45rem;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.sc-brand:hover,
+.sc-brand:focus {
+    color: #fff;
+    text-decoration: none;
+}
+
+.sc-brand-logo {
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+}
+
+.sc-hero {
+    background: linear-gradient(135deg, var(--sc-navy), #1d4e89);
+    color: #fff;
+    border-radius: 1rem;
+}
+
+.sc-card {
+    border: 1px solid #e5e9f0;
+    border-radius: 0.75rem;
+    box-shadow: 0 1px 3px rgba(15, 42, 68, 0.06);
+}
+
+.sc-badge-status { text-transform: capitalize; }
+
+.btn-sc-primary {
+    background-color: var(--sc-blue);
+    border-color: var(--sc-blue);
+    color: #fff;
+}
+.btn-sc-primary:hover {
+    background-color: #1d4ed8;
+    border-color: #1d4ed8;
+    color: #fff;
+}
+
+.sc-footer {
+    background-color: var(--sc-navy);
+    color: #cbd5e1;
+    margin-top: auto;
+    font-size: 0.95rem;
+}
+
+.unread-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: #dc2626;
+    margin-left: auto;
+}
+
+/* Notion-style overlay sidebar: hidden until hovered or toggled */
+.sc-sidebar-layer {
+    position: fixed;
+    inset: 0;
+    z-index: 1050;
+    pointer-events: none;
+}
+
+/* Invisible hover bridge between hamburger and sidebar */
+.sc-sidebar-bridge {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 64px;
+    height: var(--sc-header-height);
+    pointer-events: auto;
+}
+
+.sc-menu-toggle {
+    position: absolute;
+    top: calc((var(--sc-header-height) - 40px) / 2);
+    left: 1rem;
+    width: 40px;
+    height: 40px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 0.5rem;
+    background-color: rgba(255, 255, 255, 0.08);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+    pointer-events: auto;
+    transition: background-color 0.2s ease;
+}
+
+.sc-menu-toggle:hover,
+.sc-menu-toggle:focus {
+    background-color: rgba(255, 255, 255, 0.18);
+}
+
+.sc-menu-toggle span {
+    display: block;
+    width: 18px;
+    height: 2px;
+    border-radius: 2px;
+    background-color: #fff;
+}
+
+.sc-sidebar {
+    position: absolute;
+    top: var(--sc-header-height);
+    left: 0;
+    width: 260px;
+    max-width: 82vw;
+    height: calc(100vh - var(--sc-header-height));
+    padding: 1rem 0.75rem;
+    background-color: #fff;
+    color: #1f2937;
+    border-right: 1px solid #e5e9f0;
+    box-shadow: 6px 0 24px rgba(15, 42, 68, 0.12);
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    transform: translateX(-100%);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: auto;
+    transition: transform 0.22s ease, opacity 0.2s ease, visibility 0s linear 0.22s;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .sc-sidebar-layer:hover .sc-sidebar {
+        transform: translateX(0);
+        opacity: 1;
+        visibility: visible;
+        transition: transform 0.22s ease, opacity 0.2s ease, visibility 0s;
+    }
+}
+
+.sc-sidebar-layer.is-open .sc-sidebar {
+    transform: translateX(0);
+    opacity: 1;
+    visibility: visible;
+    transition: transform 0.22s ease, opacity 0.2s ease, visibility 0s;
+}
+
+.sc-sidebar-user {
+    padding: 0 0.85rem 1rem;
+    border-bottom: 1px solid #e5e9f0;
+    margin-bottom: 0.75rem;
+}
+
+.sc-sidebar-username {
+    display: block;
+    font-size: 1.05rem;
+    font-weight: 650;
+    color: var(--sc-navy);
+    overflow-wrap: anywhere;
+}
+
+.sc-sidebar-nav {
+    padding: 0;
+    margin: 0 0 1rem;
+}
+
+.sc-sidebar-nav li + li {
+    margin-top: 0.15rem;
+}
+
+.sc-sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.6rem 0.85rem;
+    border-radius: 0.5rem;
+    color: #1f2937;
+    text-decoration: none;
+    font-size: 1rem;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.sc-sidebar-icon {
+    width: 19px;
+    height: 19px;
+    flex-shrink: 0;
+}
+
+.sc-sidebar-link:hover,
+.sc-sidebar-link:focus {
+    background-color: #f1f5f9;
+    color: var(--sc-navy);
+    text-decoration: none;
+}
+
+.sc-sidebar-link.active {
+    background-color: var(--sc-blue-soft);
+    color: #1d4ed8;
+    font-weight: 600;
+}
+
+.sc-sidebar-footer {
+    margin-top: auto;
+    padding: 0.9rem 0.85rem 0;
+    border-top: 1px solid #e5e9f0;
+}
+
+.sc-sidebar-logout {
+    display: block;
+    width: 100%;
+    padding: 0.6rem 0.85rem;
+    border: 0;
+    border-radius: 0.5rem;
+    background-color: transparent;
+    color: #dc2626;
+    font-size: 1rem;
+    font-weight: 600;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.sc-sidebar-logout:hover,
+.sc-sidebar-logout:focus {
+    background-color: #fef2f2;
+    color: #b91c1c;
+    text-decoration: none;
+}
+
+/* Checkout method-specific panels */
+.sc-method-panel {
+    display: none;
+    background-color: #f8fafc;
+}
+
+.sc-method-panel.is-active {
+    display: block;
+}
+
+/* Moderate typography and controls */
+h1 { font-size: 2rem; }
+h2 { font-size: 1.45rem; }
+h3 { font-size: 1.2rem; }
+h1.h3 { font-size: 1.7rem; }
+
+.form-label {
+    font-size: 0.98rem;
+    font-weight: 500;
+}
+
+.form-control,
+.form-select {
+    padding: 0.55rem 0.8rem;
+    font-size: 1rem;
+    border-radius: 0.5rem;
+}
+
+.btn {
+    font-size: 1rem;
+    border-radius: 0.5rem;
+}
+
+.card-body {
+    padding: 1.2rem;
+}
+
+@media (max-width: 575.98px) {
+    :root { --sc-header-height: 58px; }
+
+    .sc-brand { font-size: 1.25rem; }
+    .sc-brand-logo { width: 28px; height: 28px; }
+    .sc-menu-toggle { left: 0.75rem; }
+    h1 { font-size: 1.65rem; }
+    h1.h3 { font-size: 1.45rem; }
+}
